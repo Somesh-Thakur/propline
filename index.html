@@ -141,6 +141,7 @@
           <span class="store-note">.zip, 612 MB</span>
         </a>
       </div>
+      <p class="dl-count" id="dl-count" hidden><strong id="dl-num"></strong> downloads from this site</p>
 
       <div class="specs">
         <h3>System requirements</h3>
@@ -173,5 +174,19 @@
     <p><strong>PROPLINE</strong> · an independent RC simulator by Somesh Thakur · © 2026 · <a href="mailto:someshrthakur@gmail.com">someshrthakur@gmail.com</a></p>
     <p class="credits">Drone model "FPV-dron_NonStop" by <a href="https://sketchfab.com/Viktor.Zhuravlev">Viktor_</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Textures from <a href="https://polyhaven.com">Poly Haven</a> (CC0).</p>
   </footer>
+  <script>
+    // Download count from stats.json, which a GitHub Action refreshes every hour.
+    // Hidden until it reaches MIN so the page never shows a tiny number; set MIN to 0 to always show it.
+    (function () {
+      var MIN = 25;
+      fetch('stats.json', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (s) {
+          if (!s || !(s.downloads >= MIN)) return;
+          document.getElementById('dl-num').textContent = s.downloads.toLocaleString('en-US');
+          document.getElementById('dl-count').hidden = false;
+        }).catch(function () {});
+    })();
+  </script>
 </body>
 </html>
