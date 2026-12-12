@@ -176,9 +176,9 @@
   </footer>
   <script>
     // Download count from stats.json, which a GitHub Action refreshes every hour.
-    // Hidden until it reaches MIN so the page never shows a tiny number; set MIN to 0 to always show it.
+    // Raise MIN to hide the line until the count reaches it.
     (function () {
-      var MIN = 25;
+      var MIN = 0;
       fetch('stats.json', { cache: 'no-cache' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (s) {
