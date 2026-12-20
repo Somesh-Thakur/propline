@@ -1,7 +1,7 @@
 {
-    "version":  "0.2.1",
-    "url":  "https://github.com/Somesh-Thakur/propline/releases/download/v0.2.1/Propline_0.2.1_win64.zip",
-    "sha256":  "5b8b6958b3d8d70fc1d4d9e11edb739275de3af1301ce6771f62896df34fd87f",
-    "size":  782309563,
-    "notes":  "In-game updates, fullscreen fix, new cursor and community links."
+    "version":  "0.2.2",
+    "url":  "https://github.com/Somesh-Thakur/propline/releases/download/v0.2.2/Propline_0.2.2_win64.zip",
+    "sha256":  "374cc92cbe57822b3e843120e0a878307d1cb5f7314b67b4d1d2c391da8295fc",
+    "size":  783327302,
+    "notes":  "Maps fixed: buildings, trees and gates are back. RC Airfield for every vehicle."
 }
